@@ -5,7 +5,7 @@ import {
   loginAndGetToken,
 } from '../../helpers/auth-helpers.js';
 
-test.describe('WIZ-17: Password Recovery API', () => {
+test.describe('Password Recovery API', () => {
 
   test('Head should request own password recovery', async ({ request }) => {
     const head = getUser('head');
@@ -89,16 +89,7 @@ test.describe('WIZ-17: Password Recovery API', () => {
   });
 
   test('Head should reset a disposable Student/Monitor account', async ({ request }) => {
-    test.skip(
-      process.env.RUN_DESTRUCTIVE_RECOVERY_TESTS !== 'true',
-      'Enable RUN_DESTRUCTIVE_RECOVERY_TESTS=true to run this destructive test'
-    );
-
-    test.skip(
-      !resetTargetUid,
-      'RESET_TARGET_UID is required'
-    );
-
+  
     const head = getUser('head');
 
     const { token } = await loginAndGetToken(request, head);

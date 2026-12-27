@@ -1,11 +1,12 @@
 
+// function to generate the unique id
 function uniqueId() {
     return `${Date.now()}${Math.floor(Math.random() * 10000)}`;
 }
 
+// This generates a institution with unique values of an institution 
 function createInstitution(overrides = {}) {
     const id = uniqueId();
-
     return {
         institution: {
             name: `Test Academy ${id}`,
@@ -23,12 +24,5 @@ function createInstitution(overrides = {}) {
     };
 }
 
-const institutions = Array.from(
-    { length: 5 },
-    () => createInstitution()
-);
 
-module.exports = {
-    createInstitution,
-    institutions,
-};
+module.exports = { createInstitution };

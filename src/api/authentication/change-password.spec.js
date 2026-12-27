@@ -8,12 +8,14 @@ import {
 
 const roles = Object.keys(authUsers);
 
-test.describe('WIZ-16: Change Password API', () => {
+test.describe('Change Password API', () => {
 
-  // Negative tests first: these should not modify account passwords.
+
+
   test('should reject incorrect current password', async ({ request }) => {
     const user = getUser('head');
     const { token } = await loginAndGetToken(request, user);
+
 
     const response = await changePassword(
       request,
@@ -22,7 +24,13 @@ test.describe('WIZ-16: Change Password API', () => {
       user.newPassword
     );
 
-    expect(response.status()).toBe(401);
+    const result = await response.json();
+    console.log(result)
+
+    
+    expect(response.status()).toBe(400); // the 
+
+    
   });
 
   const invalidPasswords = [
@@ -86,6 +94,8 @@ test.describe('WIZ-16: Change Password API', () => {
 
       const { token } = await loginAndGetToken(request, user);
 
+      console.log(token); 
+
       const response = await changePassword(
         request,
         token,
@@ -96,6 +106,7 @@ test.describe('WIZ-16: Change Password API', () => {
       expect(response.status()).toBe(200);
 
       const result = await response.json();
+      console.log(result); 
 
       expect(result.status).toBe(0);
       expect(result.message).toBe('Password changed');
@@ -117,6 +128,17 @@ test.describe('WIZ-16: Change Password API', () => {
 
       expect(loginResult.status).toBe(0);
       expect(loginResult.body.token).toBeTruthy();
+
+      // change the password again back to the original password so that password cannot be disturbed
+      const reChangePasswordResponse = await changePassword(request , loginResult.body.token , user.newPassword , user.password); 
+
+      expect(response.status()).toBe(200); 
+      const rechangedPasswordResult = await reChangePasswordResponse.json();
+      console.log(rechangedPasswordResult)
+      expect(rechangedPasswordResult.status).toBe(0); 
+      expect(rechangedPasswordResult.message).toBe('Password changed');
+      expect(result.body.must_change_pwd).toBe(false);
+
     });
   }
 

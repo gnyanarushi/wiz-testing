@@ -8,7 +8,7 @@ import {
 
 const roles = Object.keys(authUsers);
 
-test.describe('WIZ-19: Logout API', () => {
+test.describe('Logout API', () => {
 
   for (const role of roles) {
     test(`${role} - should logout successfully and invalidate token`, async ({ request }) => {

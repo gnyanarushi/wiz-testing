@@ -51,7 +51,6 @@ function collectTests(suites, results = []) {
         }
 
         results.push({
-          story: getStory(file),
           file: path.basename(file || 'unknown'),
           title: String(spec.title || 'Untitled test').slice(0, 150),
           status,

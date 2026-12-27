@@ -20,7 +20,7 @@ export default defineConfig({
  
   use: {
 
-    baseURL: process.env.API_BASE_URL ,
+    baseURL: process.env.API_BASclE_URL ,
     trace: 'retain-on-failure',
   },
 

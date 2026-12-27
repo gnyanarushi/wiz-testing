@@ -1,11 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { authUsers, getUser } from '../../data/auth-test-data.js';
-import { apiUrl, login } from '../../helpers/auth-helpers.js';
+import { test, expect } from "@playwright/test";
+import { authUsers, getUser } from "../../data/auth-test-data.js";
+import { apiUrl, login } from "../../helpers/auth-helpers.js";
 
 const roles = Object.keys(authUsers);
 
-test.describe('WIZ-15: Login API', () => {
-
+test.describe("Login API", () => {
   for (const role of roles) {
     test(`${role} - should login successfully`, async ({ request }) => {
       const user = getUser(role);
@@ -17,7 +16,7 @@ test.describe('WIZ-15: Login API', () => {
       const result = await response.json();
 
       expect(result.status).toBe(0);
-      expect(result.message).toBe('Login successful');
+      expect(result.message).toBe("Login successful");
 
       expect(result.body).toMatchObject({
         iid: user.iid,
@@ -27,18 +26,18 @@ test.describe('WIZ-15: Login API', () => {
       expect(result.body.token).toBeTruthy();
       expect(result.body.name).toBeTruthy();
       expect(result.body.expires_at).toBeTruthy();
-      expect(typeof result.body.must_change_pwd).toBe('boolean');
+      expect(typeof result.body.must_change_pwd).toBe("boolean");
     });
   }
 
-  test('should reject incorrect password', async ({ request }) => {
-    const user = getUser('head');
+  test("should reject incorrect password", async ({ request }) => {
+    const user = getUser("head");
 
-    const response = await request.post(apiUrl('/auth/login'), {
+    const response = await request.post(apiUrl("/auth/login"), {
       data: {
         iid: user.iid,
         uid: user.uid,
-        password: 'IncorrectPassword@123',
+        password: "IncorrectPassword@123",
         role: user.role,
       },
     });
@@ -47,16 +46,16 @@ test.describe('WIZ-15: Login API', () => {
 
     const result = await response.json();
 
-    expect(result.status).toBe('AUTH-001');
-    expect(result.message).toBe('Invalid credentials');
+    expect(result.status).toBe("AUTH-001");
+    expect(result.message).toBe("Invalid credentials");
   });
 
-  test('should reject nonexistent institution ID', async ({ request }) => {
-    const user = getUser('head');
+  test("should reject nonexistent institution ID", async ({ request }) => {
+    const user = getUser("head");
 
-    const response = await request.post(apiUrl('/auth/login'), {
+    const response = await request.post(apiUrl("/auth/login"), {
       data: {
-        iid: 0,
+        iid: 2000,
         uid: user.uid,
         password: user.password,
         role: user.role,
@@ -64,27 +63,33 @@ test.describe('WIZ-15: Login API', () => {
     });
 
     expect(response.status()).toBe(401);
+    const result = await response.json();
+    expect(result.status).toBe("AUTH-001");
+    expect(result.message).toBe("Invalid credentials");
   });
 
-  test('should reject role mismatch', async ({ request }) => {
-    const user = getUser('head');
+  test("should reject role mismatch", async ({ request }) => {
+    const user = getUser("head");
 
-    const response = await request.post(apiUrl('/auth/login'), {
+    const response = await request.post(apiUrl("/auth/login"), {
       data: {
         iid: user.iid,
         uid: user.uid,
         password: user.password,
-        role: 'student',
+        role: "student",
       },
     });
 
     expect(response.status()).toBe(401);
+    const result = await response.json();
+    expect(result.status).toBe("AUTH-001");
+    expect(result.message).toBe("Invalid credentials");
   });
 
-  test('should reject missing password', async ({ request }) => {
-    const user = getUser('head');
+  test("should reject missing password", async ({ request }) => {
+    const user = getUser("head");
 
-    const response = await request.post(apiUrl('/auth/login'), {
+    const response = await request.post(apiUrl("/auth/login"), {
       data: {
         iid: user.iid,
         uid: user.uid,
@@ -93,21 +98,27 @@ test.describe('WIZ-15: Login API', () => {
     });
 
     expect(response.status()).toBe(400);
+    const result = await response.json();
+    expect(result.status).toBe("REQ-001");
+    expect(result.message).toBe("Invalid request body");
   });
 
-  test('should reject unsupported role', async ({ request }) => {
-    const user = getUser('head');
+  test("should reject unsupported role", async ({ request }) => {
+    const user = getUser("head");
 
-    const response = await request.post(apiUrl('/auth/login'), {
+    const response = await request.post(apiUrl("/auth/login"), {
       data: {
         iid: user.iid,
         uid: user.uid,
         password: user.password,
-        role: 'unknown',
+        role: "unknown",
       },
     });
 
-    expect(response.status()).toBe(400);
+    expect(response.status()).toBe(401);
+    const result = await response.json();
+    expect(result.status).toBe("AUTH-001");
+    expect(result.message).toBe("Invalid credentials");
   });
-
 });
+

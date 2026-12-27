@@ -236,7 +236,7 @@
       "file": "logout.spec.js",
       "title": "should reject logout without authorization token",
       "status": "passed",
-      "duration": 825,
+      "duration":  825,
       "retries": 0
     },
     {

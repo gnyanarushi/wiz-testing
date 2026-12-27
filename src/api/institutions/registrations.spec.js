@@ -1,12 +1,8 @@
 const { test, expect } = require("@playwright/test");
-const {
-    createInstitution,
-    institutions,
-} = require("../../data/mock-institutions");
+const { createInstitution } = require("../../data/mock-institutions");
+const { clear } = require("node:console");
 
 const API_BASE_URL = process.env.API_BASE_URL;
-
-
 
 
 if (!API_BASE_URL) {
@@ -21,8 +17,12 @@ const registrationPath =
 // Standard Wiz error response validation
 async function expectWizError(response, expectedStatus) {
     expect(response.status()).toBe(expectedStatus);
+    
 
     const error = await response.json();
+    expect(error).toHaveProperty("status");
+    expect(error).toHaveProperty("message");
+    expect(error).toHaveProperty("body");
 
     console.log("HTTP Status:", response.status());
     console.log("API Status:", error.status);
@@ -47,6 +47,7 @@ async function expectSuccessfulRegistration(response, registration) {
     expect(response.status()).toBe(201);
 
     const result = await response.json();
+
 
     expect(result.status).toBe(0);
     expect(result.message).toBe("Institution registered");
@@ -105,9 +106,9 @@ async function expectSuccessfulRegistration(response, registration) {
     return result;
 }
 
-// --------------------------------------------------
-// POSITIVE TEST CASES
-// --------------------------------------------------
+
+
+
 
 test.describe("Institution Registration - Positive (@positive)", () => {
 
@@ -123,11 +124,27 @@ test.describe("Institution Registration - Positive (@positive)", () => {
         });
     }
 
-    test("registers institution without optional head.attributes", async ({ request }) => {
+    test("registers institution with empty  head.attributes objects", async ({ request }) => {
 
         const registration = createInstitution();
 
-        delete registration.head.attributes;
+        registration.head.attributes = {}; 
+
+        const response = await request.post(registrationPath, {
+            data: registration,
+        });
+
+        console.log("HTTP Status:", response.status());
+        console.log("API Response:", JSON.stringify(response, null, 2));
+
+        await expectSuccessfulRegistration(response, registration);
+    });
+
+    test("registers institution without  head.attributes property   ", async ({ request }) => {
+
+        const registration = createInstitution();
+
+        delete registration.head.attributes;  
 
         const response = await request.post(registrationPath, {
             data: registration,
@@ -140,9 +157,11 @@ test.describe("Institution Registration - Positive (@positive)", () => {
     });
 });
 
-// --------------------------------------------------
-// NEGATIVE TEST CASES
-// --------------------------------------------------
+
+
+
+
+
 
 test.describe("Institution Registration - Validation (@negative)", () => {
 
@@ -154,6 +173,8 @@ test.describe("Institution Registration - Validation (@negative)", () => {
         ["head.name", (data) => delete data.head.name],
         ["head.email", (data) => delete data.head.email],
         ["head.phone", (data) => delete data.head.phone],
+        ["institution" , (data) => delete data.institution],
+        ["head" , (data) => delete data.head]
     ];
 
     for (const [field, removeField] of missingFields) {
@@ -226,9 +247,11 @@ test.describe("Institution Registration - Validation (@negative)", () => {
         const response = await request.post(registrationPath, {
             data: JSON.stringify(createInstitution()),
             headers: {
-                "content-type": "text/plain",
+                "Content-Type": "text/plain",
             },
         });
+
+        
 
         await expectWizError(response, 415);
     });
@@ -248,9 +271,11 @@ test.describe("Institution Registration - Validation (@negative)", () => {
     });
 });
 
-// --------------------------------------------------
-// DUPLICATE / CONFLICT TEST CASES
-// --------------------------------------------------
+
+
+
+
+// duplication checking testcases 
 
 test.describe("Institution Registration - Conflict (@edge)", () => {
 
@@ -293,3 +318,6 @@ test.describe("Institution Registration - Conflict (@edge)", () => {
         await expectWizError(secondResponse, 409);
     });
 });
+
+
+
