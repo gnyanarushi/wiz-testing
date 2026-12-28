@@ -88,7 +88,27 @@ test.describe('Password Recovery API', () => {
     expect(response.status()).toBe(400);
   });
 
-  test('Head should reset a disposable Student/Monitor account', async ({ request }) => {
+
+  test('should reject recovery request with invalid data types', async ({ request }) => {
+    const response = await request.post(
+      apiUrl('/auth/forgot-password'),
+      {
+        data: {
+          iid: 'invalid-institution-id',
+          uid: 12345,
+        },
+      }
+    );
+
+    expect(response.status()).toBe(400);
+  });
+
+});
+
+
+test.describe("reset password for student , monitor , head and temporary password change" , ()=> {
+
+    test('Head should reset a disposable Student/Monitor account', async ({ request }) => {
   
     const head = getUser('head');
 
@@ -119,18 +139,35 @@ test.describe('Password Recovery API', () => {
     expect(result.body).not.toHaveProperty('temporary_password');
   });
 
-  test('should reject recovery request with invalid data types', async ({ request }) => {
+
+
+    test('Reset Own Password (Head)', async ({ request }) => {
+  
+    const head = getUser('head');
+
+    const { token } = await loginAndGetToken(request, head);
+
     const response = await request.post(
-      apiUrl('/auth/forgot-password'),
+      apiUrl('/auth/reset-password'),
       {
+       
         data: {
-          iid: 'invalid-institution-id',
-          uid: 12345,
+          token: token,
         },
       }
     );
 
-    expect(response.status()).toBe(400);
+    const result = await response.json();
+    console.log(result); 
+    expect(response.status()).toBe(200);
+
+    expect(result.status).toBe(0);
+    expect(result.message).toBe('Password reset successful');
+    expect(result.body.must_change_pwd).toBe(true);
+
+    // API must not expose the temporary password.
+    expect(result.body).not.toHaveProperty('password');
+    expect(result.body).not.toHaveProperty('temporary_password');
   });
 
-});
+}); 
