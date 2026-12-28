@@ -1,9 +1,9 @@
 {
   "project": "Wiz API Testing",
-  "generatedAt": "2026-12-28T04:39:44.925Z",
+  "generatedAt": "2026-12-28T04:46:40.781Z",
   "total": 60,
-  "passed": 53,
-  "failed": 7,
+  "passed": 54,
+  "failed": 6,
   "skipped": 0,
   "flaky": 0,
   "tests": [
@@ -11,420 +11,420 @@
       "file": "change-password.spec.js",
       "title": "should reject incorrect current password",
       "status": "failed",
-      "duration": 2079,
+      "duration": 1259,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid new password: short",
       "status": "passed",
-      "duration": 1222,
+      "duration": 1464,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid new password: lowercase123!",
       "status": "passed",
-      "duration": 1298,
+      "duration": 1308,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid new password: UPPERCASE123!",
       "status": "failed",
-      "duration": 1558,
+      "duration": 1312,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid new password: NoDigits!!",
       "status": "passed",
-      "duration": 1320,
+      "duration": 1322,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid new password: NoSpecial123",
       "status": "passed",
-      "duration": 1234,
+      "duration": 1210,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject missing new password",
       "status": "passed",
-      "duration": 1097,
+      "duration": 1191,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "should reject invalid token",
       "status": "passed",
-      "duration": 938,
+      "duration": 995,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "head - should change password and login with new password",
       "status": "passed",
-      "duration": 2322,
+      "duration": 2111,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "monitor - should change password and login with new password",
       "status": "passed",
-      "duration": 2121,
+      "duration": 2091,
       "retries": 0
     },
     {
       "file": "change-password.spec.js",
       "title": "student - should change password and login with new password",
       "status": "passed",
-      "duration": 2016,
+      "duration": 2389,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "head - should login successfully",
-      "status": "failed",
-      "duration": 1755,
+      "status": "passed",
+      "duration": 979,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "monitor - should login successfully",
       "status": "passed",
-      "duration": 1051,
+      "duration": 979,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "student - should login successfully",
       "status": "passed",
-      "duration": 874,
+      "duration": 1097,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "should reject incorrect password",
       "status": "passed",
-      "duration": 943,
+      "duration": 985,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "should reject nonexistent institution ID",
       "status": "passed",
-      "duration": 1126,
+      "duration": 799,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "should reject role mismatch",
       "status": "passed",
-      "duration": 952,
+      "duration": 918,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "should reject missing password",
       "status": "passed",
-      "duration": 899,
+      "duration": 948,
       "retries": 0
     },
     {
       "file": "login.spec.js",
       "title": "should reject unsupported role",
       "status": "passed",
-      "duration": 1007,
+      "duration": 886,
       "retries": 0
     },
     {
       "file": "logout.spec.js",
       "title": "head - should logout successfully and invalidate token",
       "status": "passed",
-      "duration": 2335,
+      "duration": 1704,
       "retries": 0
     },
     {
       "file": "logout.spec.js",
       "title": "monitor - should logout successfully and invalidate token",
       "status": "passed",
-      "duration": 1649,
+      "duration": 1641,
       "retries": 0
     },
     {
       "file": "logout.spec.js",
       "title": "student - should logout successfully and invalidate token",
       "status": "passed",
-      "duration": 1777,
+      "duration": 1550,
       "retries": 0
     },
     {
       "file": "logout.spec.js",
       "title": "should reject logout without authorization token",
       "status": "passed",
-      "duration": 921,
+      "duration": 820,
       "retries": 0
     },
     {
       "file": "logout.spec.js",
       "title": "should reject logout with invalid token",
       "status": "passed",
-      "duration": 926,
+      "duration": 832,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "Head should request own password recovery",
       "status": "passed",
-      "duration": 1877,
+      "duration": 1169,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "should not disclose whether a user exists",
       "status": "passed",
-      "duration": 1375,
+      "duration": 1495,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "should reject missing UID",
       "status": "passed",
-      "duration": 805,
+      "duration": 980,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "should reject missing institution ID",
       "status": "passed",
-      "duration": 771,
+      "duration": 792,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "Head should reset a disposable Student/Monitor account",
       "status": "passed",
-      "duration": 1639,
+      "duration": 1222,
       "retries": 0
     },
     {
       "file": "password-recovery.spec.js",
       "title": "should reject recovery request with invalid data types",
       "status": "passed",
-      "duration": 973,
+      "duration": 809,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution successfully - case 1",
       "status": "passed",
-      "duration": 1888,
+      "duration": 1287,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution successfully - case 2",
       "status": "passed",
-      "duration": 1176,
+      "duration": 1170,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution successfully - case 3",
       "status": "passed",
-      "duration": 1985,
+      "duration": 1180,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution successfully - case 4",
       "status": "passed",
-      "duration": 1433,
+      "duration": 1139,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution successfully - case 5",
       "status": "passed",
-      "duration": 1345,
+      "duration": 2405,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution with empty  head.attributes objects",
       "status": "passed",
-      "duration": 1220,
+      "duration": 1238,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "registers institution without  head.attributes property   ",
       "status": "failed",
-      "duration": 805,
+      "duration": 852,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing institution.name",
       "status": "passed",
-      "duration": 952,
+      "duration": 1222,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing institution.address",
       "status": "passed",
-      "duration": 1021,
+      "duration": 1047,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing institution.city",
       "status": "passed",
-      "duration": 1433,
+      "duration": 936,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing institution.pincode",
       "status": "passed",
-      "duration": 917,
+      "duration": 900,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing head.name",
       "status": "passed",
-      "duration": 851,
+      "duration": 861,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing head.email",
       "status": "passed",
-      "duration": 819,
+      "duration": 901,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing head.phone",
       "status": "passed",
-      "duration": 840,
+      "duration": 925,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing institution",
       "status": "passed",
-      "duration": 825,
+      "duration": 1291,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects missing head",
       "status": "passed",
-      "duration": 1364,
+      "duration": 800,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects an empty JSON object",
       "status": "passed",
-      "duration": 1001,
+      "duration": 902,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects an invalid email address",
       "status": "passed",
-      "duration": 2167,
+      "duration": 875,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for institution.name",
       "status": "passed",
-      "duration": 897,
+      "duration": 985,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for institution.address",
       "status": "passed",
-      "duration": 1010,
+      "duration": 1413,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for institution.city",
       "status": "passed",
-      "duration": 1259,
+      "duration": 958,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for institution.pincode",
       "status": "passed",
-      "duration": 1019,
+      "duration": 1026,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for head.name",
       "status": "passed",
-      "duration": 1225,
+      "duration": 1168,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for head.email",
       "status": "passed",
-      "duration": 925,
+      "duration": 881,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for head.phone",
       "status": "passed",
-      "duration": 1129,
+      "duration": 961,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects invalid type for head.attributes",
       "status": "passed",
-      "duration": 1116,
+      "duration": 975,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects non-JSON request",
       "status": "failed",
-      "duration": 1355,
+      "duration": 1182,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects unknown attributes",
       "status": "passed",
-      "duration": 1238,
+      "duration": 867,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects duplicate institution registration",
       "status": "failed",
-      "duration": 1824,
+      "duration": 3203,
       "retries": 0
     },
     {
       "file": "registrations.spec.js",
       "title": "rejects duplicate Head email / UID",
       "status": "failed",
-      "duration": 3406,
+      "duration": 5180,
       "retries": 0
     }
   ]
