@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
-    "test:ci": "npx playwright test --workers=5 --reporter=dot",
+    "test:ci": "npx playwright test --workers=5",
     "test:auth": "npx playwright test src/api/authentication --workers=4",
     "test:registration": "npx playwright test src/api/institutions --workers=1",
     "report": "npx playwright show-report"
