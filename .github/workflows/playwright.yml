@@ -55,6 +55,12 @@ jobs:
       - name: Run institution tests
         id: institution_tests
         continue-on-error: true
+        env:
+          CI: true
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          INSTITUTION_ID: ${{ secrets.INSTITUTION_ID }}
+          HEAD_UID: ${{ secrets.HEAD_UID }}
+          HEAD_PASSWORD: ${{ secrets.HEAD_PASSWORD }}
         run: npm run test:institution
 
       - name: Generate sanitized results
