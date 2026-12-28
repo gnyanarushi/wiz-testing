@@ -50,7 +50,7 @@ jobs:
           STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
           STUDENT_NEW_PASSWORD: ${{ secrets.STUDENT_NEW_PASSWORD }}
           RESET_TARGET_UID: ${{ secrets.RESET_TARGET_UID }}
-        run: npx playwright test
+        run: npm run test:ci
 
       - name: Generate sanitized results
         if: always()

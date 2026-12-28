@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
-    "test:auth": "npx playwright test src/api/authentication",
-    "test:registration": "npx playwright test src/api/institutions/registrations.spec.js",
-    "test:dashboard": "node scripts/sanitize-report.js",
+    "test:ci": "npx playwright test --workers=5 --reporter=dot",
+    "test:auth": "npx playwright test src/api/authentication --workers=4",
+    "test:registration": "npx playwright test src/api/institutions --workers=1",
     "report": "npx playwright show-report"
   },
   "keywords": [],
