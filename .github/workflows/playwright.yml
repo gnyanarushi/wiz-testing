@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Playwright tests
+      - name: Inject env 
         id: tests
         continue-on-error: true
         env:
@@ -50,7 +50,17 @@ jobs:
           STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
           STUDENT_NEW_PASSWORD: ${{ secrets.STUDENT_NEW_PASSWORD }}
           RESET_TARGET_UID: ${{ secrets.RESET_TARGET_UID }}
-        run: npx playwright test --workers=5
+        
+      - name: Run authentication tests
+        id : "auth tests"
+        continue-on-error : true 
+        run : npm run test:auth
+
+
+      - name : Run institution tests 
+        id : "institution test"
+        continue-on-error: true 
+        run : npm run test:institution
 
       - name: Generate sanitized results
         if: always()
