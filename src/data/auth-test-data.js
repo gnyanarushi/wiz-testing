@@ -49,3 +49,5 @@ export function getUser(role) {
 
   return user;
 }
+
+export const resetTargetUid = process.env.RESET_TARGET_UID;

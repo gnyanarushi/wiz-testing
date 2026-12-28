@@ -106,9 +106,9 @@ test.describe('Password Recovery API', () => {
       }
     );
 
-    expect(response.status()).toBe(200);
-
     const result = await response.json();
+    console.log(result); 
+    expect(response.status()).toBe(200);
 
     expect(result.status).toBe(0);
     expect(result.message).toBe('Password reset successful');

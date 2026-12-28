@@ -28,7 +28,8 @@ test.describe('Change Password API', () => {
     console.log(result)
 
     
-    expect(response.status()).toBe(400); // the 
+    expect(response.status()).toBe(400); // the wiz should return the error response as 400 and the message should be 
+    // the current password is incorrect password but it is returning the SERVER-001 with message @message "Internal server error"
 
     
   });
@@ -93,8 +94,6 @@ test.describe('Change Password API', () => {
       const user = getUser(role);
 
       const { token } = await loginAndGetToken(request, user);
-
-      console.log(token); 
 
       const response = await changePassword(
         request,
