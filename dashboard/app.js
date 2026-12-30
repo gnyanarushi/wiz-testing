@@ -1,12 +1,3 @@
-const storyNames = {
-  'WIZ-14': 'Institution Registration',
-  'WIZ-15': 'Login API',
-  'WIZ-16': 'Password Change API',
-  'WIZ-17': 'Password Recovery API',
-  'WIZ-19': 'Logout API',
-  Other: 'Other Tests',
-};
-
 let allTests = [];
 
 function element(tag, className, text) {
@@ -27,43 +18,6 @@ function renderStats(data) {
     Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
 }
 
-function renderStories(tests) {
-  const container = document.getElementById('storyCoverage');
-  container.replaceChildren();
-
-  const stories = Object.keys(storyNames);
-
-  for (const story of stories) {
-    const items = tests.filter((test) => test.story === story);
-
-    if (items.length === 0) continue;
-
-    const passed = items.filter((test) => test.status === 'passed').length;
-    const percentage = Math.round((passed / items.length) * 100);
-
-    const row = element('div', 'story');
-    const name = element(
-      'div',
-      'story-name',
-      `${story} · ${storyNames[story]}`
-    );
-
-    const progress = element('div', 'progress');
-    const inner = element('div', 'progress-inner');
-    inner.style.width = `${percentage}%`;
-    progress.append(inner);
-
-    const count = element(
-      'div',
-      'story-count',
-      `${passed}/${items.length} passed`
-    );
-
-    row.append(name, progress, count);
-    container.append(row);
-  }
-}
-
 function renderTests(filter = 'all') {
   const tbody = document.getElementById('testResults');
   tbody.replaceChildren();
@@ -75,7 +29,7 @@ function renderTests(filter = 'all') {
   if (!filtered.length) {
     const row = element('tr');
     const cell = element('td', '', 'No test results available.');
-    cell.colSpan = 4;
+    cell.colSpan = 3;
     row.append(cell);
     tbody.append(row);
     return;
@@ -84,7 +38,6 @@ function renderTests(filter = 'all') {
   for (const test of filtered) {
     const row = element('tr');
 
-    const story = element('td', '', test.story);
     const title = element('td', '', test.title);
 
     const statusCell = element('td');
@@ -101,7 +54,7 @@ function renderTests(filter = 'all') {
       `${(test.duration / 1000).toFixed(2)}s`
     );
 
-    row.append(story, title, statusCell, duration);
+    row.append(title, statusCell, duration);
     tbody.append(row);
   }
 }
@@ -113,19 +66,27 @@ async function loadDashboard() {
     });
 
     if (!response.ok) {
-      throw new Error('Could not load dashboard results.');
+      throw new Error(`Could not load results (${response.status}).`);
     }
 
     const data = await response.json();
+    if (!data || !Array.isArray(data.tests)) {
+      throw new Error('The results file has an invalid format.');
+    }
 
-    allTests = Array.isArray(data.tests) ? data.tests : [];
-
+    allTests = data.tests;
     renderStats(data);
-    renderStories(allTests);
     renderTests();
-  } catch {
-    document.getElementById('testResults').textContent =
-      'Unable to load test results. Please try again later.';
+  } catch (error) {
+    const row = element('tr');
+    const cell = element(
+      'td',
+      '',
+      `Unable to load test results. Start the dashboard with "npm run dashboard". ${error.message}`
+    );
+    cell.colSpan = 3;
+    row.append(cell);
+    document.getElementById('testResults').replaceChildren(row);
   }
 }
 

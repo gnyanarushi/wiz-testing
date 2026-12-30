@@ -23,6 +23,23 @@ export async function login(request, user) {
   return response;
 }
 
+
+export async function loginWithTemporaryPassword(request, iid , uid , password) {
+  const response = await request.post(apiUrl('/auth/login'), {
+    data: {
+      iid: iid,
+      uid: uid,
+      password: password,
+      role: "head",
+    },
+  });
+
+  return response;
+}
+
+
+
+
 export async function loginAndGetToken(request, user) {
   const response = await login(request, user);
 

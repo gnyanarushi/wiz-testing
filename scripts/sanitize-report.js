@@ -4,20 +4,6 @@ const path = require('node:path');
 const inputFile = 'test-results/results.json';
 const outputFile = 'dashboard/results.json';
 
-const storyMap = {
-  'registrations.spec.js': 'WIZ-14',
-  'login.spec.js': 'WIZ-15',
-  'change-password.spec.js': 'WIZ-16',
-  'forgot-password.spec.js': 'WIZ-17',
-  'logout.spec.js': 'WIZ-19',
-};
-
-function getStory(file) {
-  const filename = path.basename(file || '');
-
-  return storyMap[filename] || 'Other';
-}
-
 function collectTests(suites, results = []) {
   for (const suite of suites || []) {
     const file = suite.file || '';

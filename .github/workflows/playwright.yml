@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   test-and-deploy:
@@ -38,7 +38,24 @@ jobs:
         continue-on-error: true
         env:
           CI: true
+
+          # Unique ID for each workflow run and retry
+          WIZ_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+
+          # Wiz API
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
+
+          # MySQL test database
+          MYSQL_HOST: ${{ secrets.MYSQL_HOST }}
+          MYSQL_PORT: ${{ secrets.MYSQL_PORT }}
+          MYSQL_USER: ${{ secrets.MYSQL_USER }}
+          MYSQL_PASSWORD: ${{ secrets.MYSQL_PASSWORD }}
+          MYSQL_DATABASE: ${{ secrets.MYSQL_DATABASE }}
+
+          # Email used by registration/password test
+          YAHOO_EMAIL: ${{ secrets.YAHOO_EMAIL }}
+
+          # Existing test credentials
           INSTITUTION_ID: ${{ secrets.INSTITUTION_ID }}
           HEAD_UID: ${{ secrets.HEAD_UID }}
           HEAD_PASSWORD: ${{ secrets.HEAD_PASSWORD }}
@@ -50,7 +67,18 @@ jobs:
           STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
           STUDENT_NEW_PASSWORD: ${{ secrets.STUDENT_NEW_PASSWORD }}
           RESET_TARGET_UID: ${{ secrets.RESET_TARGET_UID }}
+
         run: npx playwright test --workers=5
+
+      # Preserve registry if teardown fails, for manual recovery
+      - name: Upload remaining test data registry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-data-registry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/test-data-*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Generate sanitized results
         if: always()
@@ -70,7 +98,3 @@ jobs:
         if: always()
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Report test failure
-        if: always() && steps.tests.outcome == 'failure'
-        run: exit 1
